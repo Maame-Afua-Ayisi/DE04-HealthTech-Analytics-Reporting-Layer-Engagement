@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Generated scaled data (large; regenerate with scale_up.py)
+scaled_x*/
+
+# Original bundle data (about 50 MB; keep schema.sql and load.sql tracked)
+M04_Resources/data/
+M04_Resources.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Scratch output
+*.log
+tmp/

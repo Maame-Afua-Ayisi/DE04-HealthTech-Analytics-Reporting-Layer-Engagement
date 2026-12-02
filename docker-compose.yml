@@ -1,0 +1,25 @@
+# PostgreSQL 16 on deliberately modest hardware, default settings.
+# Password comes from .env (copy .env.example to .env first).
+services:
+  db:
+    image: postgres:16
+    container_name: healthtech_pg
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-healthtech}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-healthtech}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    cpus: 1.0            # one CPU
+    mem_limit: 1g        # 1 GB memory
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-healthtech} -d ${POSTGRES_DB:-healthtech}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # No postgresql.conf tuning on purpose: default settings.
+
+volumes:
+  pgdata:
