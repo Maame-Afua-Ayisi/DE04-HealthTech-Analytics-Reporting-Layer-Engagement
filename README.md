@@ -4,7 +4,7 @@ A separate PostgreSQL reporting layer that answers Dr. Efua Mensah's four leader
 
 | You want... | Go to |
 |---|---|
-| The one-page memo for Dr. Mensah | [docs/client_memo.md](docs/client_memo.md) (also `.docx`) |
+| The one-page memo for Dr. Mensah | [docs/client_memo.md](docs/client_memo.md) |
 | Data findings: reconciliation, findings ranked by risk (F-01 … F-18), readmission definition, what looked wrong but is not | [docs/data-diagnosis.md](docs/data-diagnosis.md) |
 | Every timing, before and after, at every scale, plus bedside contention and refresh duration | [docs/measurement-report.md](docs/measurement-report.md) (generated) |
 | The design: ERDs (crow's foot notation), grain, architecture | [docs/reporting-layer-design.md](docs/reporting-layer-design.md) and [docs/diagrams/](docs/diagrams/) |
@@ -23,7 +23,7 @@ A separate PostgreSQL reporting layer that answers Dr. Efua Mensah's four leader
 Prerequisites: **Docker Desktop** (running) and **Python 3.9+** (from python.org; tick "Add python.exe to PATH"). No local PostgreSQL is needed, because every database command runs inside the container.
 
 ```powershell
-cd healthtech-reporting-layer
+cd <project folder>                   # the folder that contains this README
 .\scripts\healthtech.ps1 all
 ```
 
@@ -36,7 +36,13 @@ cd healthtech-reporting-layer
 5. **tests:** integrity, business rules, idempotency, atomic failure, read-only logins, untouched source, plus a cross-scale check,
 6. writes `docs/measurement-report.md`.
 
-If PowerShell blocks scripts: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or run `powershell -ExecutionPolicy Bypass -File .\scripts\healthtech.ps1 all`.
+If PowerShell blocks scripts ("running scripts is disabled on this system", common on managed work PCs), skip the wrapper and call Python directly, which needs no policy change:
+
+```powershell
+python scripts\healthtech.py all      # or: py -3 scripts\healthtech.py all
+```
+
+Every command in this README works the same way with `python scripts\healthtech.py` in place of `.\scripts\healthtech.ps1`.
 
 macOS / Linux: `python3 scripts/healthtech.py all` (the same command works on any platform).
 
@@ -72,6 +78,7 @@ M04_Resources/            the clinical extract exactly as delivered (schema.sql,
 docs/                     the written deliverables
   decisions/              ADR-001 grain + separate DB, ADR-002 bridges, ADR-003 provider history, ADR-004 summaries + refresh
   diagrams/               architecture.png (+ architecture.mmd, its Mermaid source) and the crow's foot ERDs
+                          drawn in Lucidchart: erd_source.png, erd_reporting.png, erd_marts.png
   data-diagnosis.md       reconciliation, findings ranked by risk, looked-wrong-is-not-wrong, could not verify
   measurement-report.md   target, method, results, before / after, caveats (generated from evidence/)
   nosql-memo.md           storage recommendation
@@ -79,13 +86,12 @@ docs/                     the written deliverables
   reporting-layer-design.md  architecture, ERDs, grain of every table
   refresh-runbook.md      schedule, failures, what to do
   improvement.md          the improvement beyond the brief (refresh health monitor)
-  client_memo.md (+ .docx) one-page memo to Dr. Mensah
+  client_memo.md          one-page memo to Dr. Mensah
 evidence/                 raw outputs, numbered by phase (see "Evidence" below)
 scripts/
   healthtech.py           the orchestrator: every task, one tested Python file (standard library only)
   healthtech.ps1          Windows entry point: checks Docker + Python, then runs any healthtech.py command
   register_refresh_task.ps1  registers the 02:00 refresh and 06:30 health check in Task Scheduler
-  templates/              Word style used for the client memo .docx
 sql/
   00_create_roles.sql     read-only source login, ETL owner, read-only analyst
   diagnosis/              read-only work on the clinical DB, before anything is built
