@@ -1,0 +1,59 @@
+{
+  "factor": 12,
+  "measured_at": "2026-12-04T09:47:51",
+  "method": "bedside-style reads on the clinical DB (primary-key lookup of one encounter; one patient's encounter list, which the source can only answer with a full scan) every 0.2 s, measured with psql \\timing while each workload runs",
+  "scenarios": {
+    "idle server": {
+      "open_one_encounter_ms": {
+        "median": 0.74,
+        "p95": 1.09,
+        "max": 2.45
+      },
+      "list_patient_encounters_ms": {
+        "median": 42.1,
+        "p95": 48.7,
+        "max": 54.4
+      },
+      "probes": 60
+    },
+    "4 analysts on the clinical DB (today)": {
+      "open_one_encounter_ms": {
+        "median": 0.62,
+        "p95": 58.26,
+        "max": 598.02
+      },
+      "list_patient_encounters_ms": {
+        "median": 282.5,
+        "p95": 507.5,
+        "max": 535.8
+      },
+      "probes": 60
+    },
+    "4 analysts on the reporting layer (proposed)": {
+      "open_one_encounter_ms": {
+        "median": 0.75,
+        "p95": 1.57,
+        "max": 2.45
+      },
+      "list_patient_encounters_ms": {
+        "median": 46.6,
+        "p95": 56.3,
+        "max": 62.1
+      },
+      "probes": 60
+    },
+    "nightly refresh running (02:00 window)": {
+      "open_one_encounter_ms": {
+        "median": 0.8,
+        "p95": 1.15,
+        "max": 3.52
+      },
+      "list_patient_encounters_ms": {
+        "median": 51.4,
+        "p95": 97.4,
+        "max": 104.2
+      },
+      "probes": 60
+    }
+  }
+}

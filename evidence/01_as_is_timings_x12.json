@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "factor": 12,
+    "encounters_in_source": 1664256,
+    "warm_runs": 5,
+    "server": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "settings": {
+      "effective_cache_size": "5242888kB",
+      "max_parallel_workers_per_gather": "2",
+      "shared_buffers": "163848kB",
+      "work_mem": "4096kB"
+    },
+    "limits": {
+      "cpus": "2",
+      "memory": "2g"
+    },
+    "measured_at": "2026-12-04T09:18:44"
+  },
+  "as_is": {
+    "q1_specialty_volume": {
+      "cold_ms": 3566.2,
+      "warm_median_ms": 3517.4,
+      "warm_min_ms": 3486.6,
+      "warm_max_ms": 3585.0,
+      "warm_runs_ms": [
+        3497.2,
+        3585.0,
+        3527.1,
+        3517.4,
+        3486.6
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 3976.4,
+      "data_touched_mb": 142.7,
+      "temp_written_mb": 140.1
+    },
+    "q2_dx_px_combinations": {
+      "cold_ms": 7768.4,
+      "warm_median_ms": 7276.2,
+      "warm_min_ms": 7074.0,
+      "warm_max_ms": 7693.3,
+      "warm_runs_ms": [
+        7563.3,
+        7693.3,
+        7184.4,
+        7276.2,
+        7074.0
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 8713.9,
+      "data_touched_mb": 402.7,
+      "temp_written_mb": 899.1
+    },
+    "q3_readmissions": {
+      "cold_ms": 3272.0,
+      "warm_median_ms": 3047.7,
+      "warm_min_ms": 2841.6,
+      "warm_max_ms": 3333.9,
+      "warm_runs_ms": [
+        3128.3,
+        3047.7,
+        3333.9,
+        2918.1,
+        2841.6
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 3929.8,
+      "data_touched_mb": 285.3,
+      "temp_written_mb": 212.9
+    },
+    "q4_revenue": {
+      "cold_ms": 1069.3,
+      "warm_median_ms": 999.4,
+      "warm_min_ms": 932.5,
+      "warm_max_ms": 1129.6,
+      "warm_runs_ms": [
+        1129.6,
+        932.5,
+        1069.6,
+        999.4,
+        937.0
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 1180.1,
+      "data_touched_mb": 263.7,
+      "temp_written_mb": 110.9
+    }
+  }
+}

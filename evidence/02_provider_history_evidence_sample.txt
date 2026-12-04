@@ -1,0 +1,97 @@
+== E1. Where could department history live? Columns that tie a provider to a department, by table
+ table_name  |                                                                         columns                                                                         
+-------------+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ billing     | billing_id, encounter_id, charge_amount, payer_type, billed_at, paid_amount, payment_status
+ departments | department_id, department_name, hospital_id, hospital_name
+ diagnoses   | diagnosis_id, encounter_id, icd10_code, icd10_description, is_primary, diagnosed_at
+ encounters  | encounter_id, patient_id, provider_id, department_id, visit_type, admission_date, discharge_date, admission_source, discharge_disposition, specialty_id
+ procedures  | procedure_id, encounter_id, cpt_code, cpt_description, performed_at, provider_id
+ providers   | provider_id, full_name, specialty_id, department_id, npi, active, hired_at
+
+== E2. When is encounters.department_id populated? (by month)
+   month    | encounters | without_department 
+------------+------------+--------------------
+ 2024-09-01 |       5523 |               5523
+ 2024-10-01 |       5833 |               5833
+ 2024-11-01 |       5624 |               5624
+ 2024-12-01 |       5995 |               5995
+ 2025-01-01 |       5930 |               5930
+ 2025-02-01 |       5318 |               5318
+ 2025-03-01 |       5837 |               5837
+ 2025-04-01 |       5809 |               5809
+ 2025-05-01 |       5847 |               5847
+ 2025-06-01 |       5718 |               5718
+ 2025-07-01 |       5842 |                  0
+ 2025-08-01 |       5795 |                  0
+ 2025-09-01 |       5598 |                  0
+ 2025-10-01 |       5994 |                  0
+ 2025-11-01 |       5755 |                  0
+ 2025-12-01 |       5894 |                  0
+ 2026-01-01 |       5918 |                  0
+ 2026-02-01 |       5286 |                  0
+ 2026-03-01 |       5929 |                  0
+ 2026-04-01 |       5709 |                  0
+ 2026-05-01 |       6055 |                  0
+ 2026-06-01 |       5710 |                  0
+ 2026-07-01 |       5939 |                  0
+ 2026-08-01 |       5830 |                  0
+
+== E3. Share of the extract with and without a recorded department
+ encounters | no_department | pct_no_department | first_day_recorded | last_day_missing 
+------------+---------------+-------------------+--------------------+------------------
+     138688 |         57434 |              41.4 | 2025-07-01         | 2025-06-30
+
+== E4. Providers seen in more than one department since the upgrade, with the best single change date
+ provider_id |     provider_specialty     |                   from_department                    |                to_department_current                 | change_date | encounters_observed | encounters_contradicting | pct_explained 
+-------------+----------------------------+------------------------------------------------------+------------------------------------------------------+-------------+---------------------+--------------------------+---------------
+        3203 | General Surgery            | General Surgery @ Tema General Hospital              | General Surgery @ Ridge Memorial Hospital            | 2025-07-15  |                 233 |                        0 |         100.0
+        3002 | Orthopaedics               | Orthopaedics @ Korle Teaching Hospital               | Orthopaedics @ Ridge Memorial Hospital               | 2025-07-25  |                 235 |                        1 |          99.6
+        3225 | Oncology                   | Oncology @ Korle Teaching Hospital                   | Oncology @ Ridge Memorial Hospital                   | 2025-07-26  |                 278 |                        1 |          99.6
+        3302 | Orthopaedics               | General Medicine @ Ridge Memorial Hospital           | Orthopaedics @ Ridge Memorial Hospital               | 2025-08-06  |                 256 |                        0 |         100.0
+        3051 | Oncology                   | Neurology @ Ridge Memorial Hospital                  | Oncology @ Korle Teaching Hospital                   | 2025-09-16  |                 287 |                        7 |          97.6
+        3046 | General Surgery            | Oncology @ Ridge Memorial Hospital                   | General Surgery @ Korle Teaching Hospital            | 2025-09-23  |                 267 |                        1 |          99.6
+        3198 | General Surgery            | General Surgery @ Ridge Memorial Hospital            | General Surgery @ Korle Teaching Hospital            | 2025-11-28  |                 288 |                        2 |          99.3
+        3093 | Obstetrics and Gynaecology | Psychiatry @ Korle Teaching Hospital                 | Obstetrics and Gynaecology @ Tema General Hospital   | 2025-12-17  |                 245 |                        1 |          99.6
+        3163 | General Medicine           | Cardiology @ Ridge Memorial Hospital                 | General Medicine @ Korle Teaching Hospital           | 2025-12-21  |                 242 |                        2 |          99.2
+        3310 | Pulmonology                | Pulmonology @ Korle Teaching Hospital                | Pulmonology @ Tema General Hospital                  | 2026-01-02  |                 252 |                        1 |          99.6
+        3007 | Psychiatry                 | Psychiatry @ Ridge Memorial Hospital                 | Psychiatry @ Korle Teaching Hospital                 | 2026-01-04  |                 257 |                        3 |          98.8
+        3259 | Pulmonology                | Pulmonology @ Korle Teaching Hospital                | Pulmonology @ Ridge Memorial Hospital                | 2026-01-28  |                 257 |                        2 |          99.2
+        3219 | Emergency Medicine         | Obstetrics and Gynaecology @ Tema General Hospital   | Emergency Medicine @ Korle Teaching Hospital         | 2026-02-03  |                 240 |                        1 |          99.6
+        3180 | Paediatrics                | Paediatrics @ Ridge Memorial Hospital                | Paediatrics @ Tema General Hospital                  | 2026-02-10  |                 277 |                        5 |          98.2
+        3299 | Oncology                   | Obstetrics and Gynaecology @ Korle Teaching Hospital | Oncology @ Korle Teaching Hospital                   | 2026-02-15  |                 275 |                       14 |          94.9
+        3040 | Pulmonology                | General Medicine @ Korle Teaching Hospital           | Pulmonology @ Korle Teaching Hospital                | 2026-02-28  |                 233 |                        1 |          99.6
+        3018 | Cardiology                 | Neurology @ Korle Teaching Hospital                  | Cardiology @ Ridge Memorial Hospital                 | 2026-03-21  |                 237 |                        1 |          99.6
+        3284 | General Medicine           | General Medicine @ Ridge Memorial Hospital           | General Medicine @ Tema General Hospital             | 2026-04-02  |                 268 |                        3 |          98.9
+        3160 | Pulmonology                | Paediatrics @ Ridge Memorial Hospital                | Pulmonology @ Korle Teaching Hospital                | 2026-04-16  |                 239 |                        3 |          98.7
+        3155 | General Medicine           | Neurology @ Korle Teaching Hospital                  | General Medicine @ Korle Teaching Hospital           | 2026-04-26  |                 264 |                        8 |          97.0
+        3183 | Obstetrics and Gynaecology | Cardiology @ Tema General Hospital                   | Obstetrics and Gynaecology @ Korle Teaching Hospital | 2026-05-08  |                 217 |                        1 |          99.5
+        3089 | Emergency Medicine         | Emergency Medicine @ Ridge Memorial Hospital         | Emergency Medicine @ Korle Teaching Hospital         | 2026-05-09  |                 251 |                        4 |          98.4
+        3164 | General Medicine           | General Medicine @ Korle Teaching Hospital           | General Medicine @ Ridge Memorial Hospital           | 2026-05-24  |                 260 |                        1 |          99.6
+        3001 | Oncology                   | Oncology @ Korle Teaching Hospital                   | Oncology @ Ridge Memorial Hospital                   | 2026-05-25  |                 261 |                       14 |          94.6
+        3110 | General Medicine           | General Medicine @ Ridge Memorial Hospital           | General Medicine @ Korle Teaching Hospital           | 2026-05-30  |                 249 |                        5 |          98.0
+        3147 | Cardiology                 | Obstetrics and Gynaecology @ Korle Teaching Hospital | Cardiology @ Korle Teaching Hospital                 | 2026-06-01  |                 238 |                        3 |          98.7
+        3171 | General Medicine           | General Surgery @ Ridge Memorial Hospital            | General Medicine @ Ridge Memorial Hospital           | 2026-06-02  |                 233 |                        3 |          98.7
+        3122 | Psychiatry                 | General Surgery @ Korle Teaching Hospital            | Psychiatry @ Ridge Memorial Hospital                 | 2026-06-04  |                 257 |                        2 |          99.2
+        3195 | Oncology                   | Oncology @ Ridge Memorial Hospital                   | Oncology @ Korle Teaching Hospital                   | 2026-06-30  |                 291 |                       21 |          92.8
+
+== E5. The contradicting encounters: which department do they carry?
+ current_dept_inside_old_period | old_dept_inside_old_period | pct_current_inside_old_period 
+--------------------------------+----------------------------+-------------------------------
+                            111 |                       3649 |                           3.0
+
+== E6. Does encounters.specialty_id reveal a department move? (movers whose departments belong to different specialties)
+     period     | encounters | pct_specialty_equals_provider_specialty | pct_specialty_equals_department_specialty 
+----------------+------------+-----------------------------------------+-------------------------------------------
+ before upgrade |       5307 |                                    98.9 |                                          
+ after upgrade  |       7387 |                                    99.0 |                                      73.4
+
+== E7. Move rate observed after the upgrade (basis for estimating undetectable moves before it)
+ providers | providers_moved_after_upgrade | months_observed_after | months_before_upgrade_in_extract | pct_providers_moved | expected_moves_before_upgrade_same_rate 
+-----------+-------------------------------+-----------------------+----------------------------------+---------------------+-----------------------------------------
+       318 |                            29 |                  14.0 |                             10.0 |                 9.1 |                                    20.6
+
+== E8. Hire dates: is any provider hired inside the extract window? (bounds the history start)
+    min     |    max     | hired_during_extract 
+------------+------------+----------------------
+ 2013-09-25 | 2024-07-29 |                    0
+

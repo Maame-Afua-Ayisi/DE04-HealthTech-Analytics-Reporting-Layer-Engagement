@@ -1,0 +1,39 @@
+Load of clinical_x4 (scale factor 4) on 2026-12-04 10:11
+Data folder: build/scale_x4/data   (schema.sql and load.sql from M04_Resources/, unchanged)
+Wall-clock time: 18 s
+
+Output of load.sql:
+Timing is on.
+SET
+Time: 0.326 ms
+COPY 12
+Time: 1.281 ms
+COPY 33
+Time: 1.719 ms
+COPY 318
+Time: 2.196 ms
+COPY 162080
+Time: 681.653 ms
+COPY 554752
+Time: 4314.938 ms (00:04.315)
+COPY 1022448
+Time: 4041.163 ms (00:04.041)
+COPY 505508
+Time: 4817.596 ms (00:04.818)
+COPY 546448
+Time: 1663.271 ms (00:01.663)
+ANALYZE
+Time: 2274.322 ms (00:02.274)
+ table_name  |  count  
+-------------+---------
+ billing     |  546448
+ departments |      33
+ diagnoses   | 1022448
+ encounters  |  554752
+ patients    |  162080
+ procedures  |  505508
+ providers   |     318
+ specialties |      12
+(8 rows)
+
+Time: 88.915 ms

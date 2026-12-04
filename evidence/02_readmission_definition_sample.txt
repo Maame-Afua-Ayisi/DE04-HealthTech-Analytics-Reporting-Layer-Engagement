@@ -1,0 +1,29 @@
+Readmission definition, step by step (sample)
+
+ step |                                                  definition                                                  | discharges | readmissions | rate_pct 
+------+--------------------------------------------------------------------------------------------------------------+------------+--------------+----------
+    1 | Brief, literally: every closed encounter; any new encounter within 30 days (same patient id)                 |     137871 |        34280 |    24.86
+    2 | Only inpatient stays are discharges (outpatient and emergency visits are not admissions)                     |      28968 |         9085 |    31.36
+    3 | ... and only a new inpatient admission counts (follow-up clinic visits do not)                               |      28968 |         2568 |     8.86
+    4 | ... using the de-duplicated patient (same person registered twice is one patient)                            |      28968 |         2596 |     8.96
+    5 | ... excluding stays that cannot start an episode (invalid dates, died, transferred out, left against advice) |      25536 |         2360 |     9.24
+    6 | ... dropping discharges in the last 30 days of the data (their 30 days have not happened yet)                |      24527 |         2318 |     9.45
+    7 | ... not counting PLANNED readmissions (recommended definition)                                               |      24527 |         1600 |     6.52
+
+
+Index exclusions (why an inpatient stay does not start a readmission episode)
+   index_exclusion_reason   | count 
+----------------------------+-------
+ disposition_transferred    |  1694
+ disposition_against_advice |  1111
+ incomplete_followup_window |  1009
+ disposition_expired        |   586
+ not_discharged             |   450
+ discharge_before_admission |    41
+
+
+Expired then seen again: index stays excluded as "died" but followed by an inpatient admission within 30 days
+ expired_inpatient_discharges | followed_by_admission 
+------------------------------+-----------------------
+                          586 |                    38
+

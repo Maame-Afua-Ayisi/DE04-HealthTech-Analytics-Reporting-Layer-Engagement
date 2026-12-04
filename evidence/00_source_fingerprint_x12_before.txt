@@ -1,0 +1,10 @@
+structure_md5|0c13e8b1134a63803718dc26d9df019e
+write_counters|billing:ins=1639344,upd=0,del=0 departments:ins=33,upd=0,del=0 diagnoses:ins=3067344,upd=0,del=0 encounters:ins=1664256,upd=0,del=0 patients:ins=486240,upd=0,del=0 procedures:ins=1516524,upd=0,del=0 providers:ins=318,upd=0,del=0 specialties:ins=12,upd=0,del=0
+content:billing|1639344 rows, checksum 944985885888030287320749
+content:departments|33 rows, checksum 20121527355334619615
+content:diagnoses|3067344 rows, checksum 1767566339009202827005316
+content:encounters|1664256 rows, checksum 959226038038653589265068
+content:patients|486240 rows, checksum 280584653760869950513251
+content:procedures|1516524 rows, checksum 874230772261283835320685
+content:providers|318 rows, checksum 186217168165760295910
+content:specialties|12 rows, checksum 6578606886908514514

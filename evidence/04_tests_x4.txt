@@ -1,0 +1,36 @@
+PASS|fact_encounter_grain_no_duplicate_encounters|0 encounters in the fact that were identified as duplicate records
+PASS|fact_billing_grain_no_duplicate_bills|0 encounters with two identical billing records
+PASS|provider_version_matches_encounter_date|0 encounters linked to a provider version not valid on the admission day (excluding flagged fallbacks)
+PASS|provider_history_one_current_version_each|0 providers without exactly one current version (of 318)
+PASS|provider_history_contiguous_no_gaps|0 gaps between consecutive versions of a provider
+PASS|every_source_provider_has_history|318 of 318 providers have versions
+PASS|no_overlap_constraint_enforced|exclusion constraint dim_provider_no_overlap present
+PASS|reconciliation_last_run|10 of 10 reconciliation checks passed (run 5)
+PASS|no_patient_names_in_dw|0 name-like columns in schema dw
+PASS|readmission_flag_independent_recompute|0 mismatches over 98108 index discharges
+PASS|readmissions_are_inpatient_within_window|0 flagged readmissions that are not an inpatient admission 0-30 days after discharge
+PASS|planned_readmissions_not_counted|0 unplanned readmissions flagged on a planned-readmission discharge
+PASS|censored_discharges_not_index|0 index discharges inside the last 30 days of data
+PASS|excluded_dispositions_not_index|0 index discharges with disposition expired / transferred / against_advice
+PASS|duplicate_patient_swapped_dob_linked|patient 740071 (DOB 1981-09-12) -> master 709163 (709163, DOB 1981-12-09)
+PASS|same_name_dob_different_people_kept_apart|patients 722394 and 721534 (same name and DOB, different city/region/registration): 2 masters
+PASS|provider_history_reports_past_department|provider 3001 on 2025-09-01: dept 220 (expected 220); on 2026-07-01: dept 208 (expected 208, current)
+PASS|pre_upgrade_history_labelled_as_assumption|0 versions ending on/before the upgrade that are not labelled carried_back_assumption
+PASS|icd10_codes_normalised|0 dotless ICD-10 codes left in dim_diagnosis
+PASS|no_negative_revenue|0 negative charge amounts in fact_billing
+PASS|sex_mapped_to_three_values|0 patients with a sex other than F/M/U
+PASS|q1_mart_equals_star|0 differing rows
+PASS|q2_mart_equals_star|0 differing rows
+PASS|q3_mart_equals_star|0 specialties differ
+PASS|q4_mart_equals_star|0 differing rows
+PASS|scd2_new_version_opened|current version for provider 3002: 214 from 2027-01-15
+PASS|scd2_old_version_closed|1 version(s) of provider 3002 closed on 2027-01-15
+PASS|scd2_past_dates_keep_old_department|provider 3002 on 2026-08-01 still resolves to department_key 6
+PASS|scd2_merge_idempotent|second merge on the same snapshot changed 0 rows
+PASS|refresh_idempotent|mart + provider-history checksum before cc6a13ef2951 / after second refresh cc6a13ef2951
+PASS|failed_refresh_is_atomic|injected failure mid-load: refresh rc=1, marts unchanged=True
+PASS|failed_refresh_flagged_by_health|last run status=failed, health overall=FAIL
+PASS|source_login_is_read_only|ERROR:  cannot execute CREATE TABLE in a read-only transaction
+PASS|analyst_login_is_read_only|ERROR:  cannot execute DELETE in a read-only transaction
+PASS|analyst_cannot_read_patient_names|ERROR:  permission denied for schema stg
+PASS|clinical_source_untouched|structure, content checksums and write counters identical to 00_source_fingerprint_x4_before.txt

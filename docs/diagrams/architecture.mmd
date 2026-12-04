@@ -1,0 +1,22 @@
+%% Architecture / data flow of the HealthTech reporting layer.
+%% Paste into Lucidchart (Insert > Diagram as code > Mermaid) or https://mermaid.live
+flowchart LR
+    clin["Clinical DB (clinical_xN)<br/>schema clinical, as delivered<br/>8 tables, no FKs, no indexes<br/>UNTOUCHED: fingerprint before/after"]
+    fdw["postgres_fdw link<br/>login clinical_reader<br/>pg_read_all_data + read-only<br/>one consistent snapshot (REPEATABLE READ)"]
+
+    subgraph refresh["Nightly refresh: CALL etl.refresh() in reporting_xN"]
+        direction LR
+        stg["Step 1: extract to stg<br/>same-shaped copies<br/>names stay here (ETL role only)"]
+        val["Step 2: validate<br/>39 data-quality checks<br/>(same SQL as the diagnosis)<br/>blocking rules + volume guard<br/>stop BEFORE touching dw"]
+        load["Step 3: load (one transaction)<br/>dims incl. SCD2 provider history<br/>fact_encounter, fact_billing<br/>bridges, marts<br/>reconcile: any mismatch = roll back"]
+        stg --> val --> load
+    end
+
+    dw["dw + mart<br/>star schema + 4 summary tables<br/>answers in milliseconds"]
+    users["Leadership and analysts<br/>login reporting_analyst<br/>read-only: dw, mart, health<br/>no access to stg or clinical"]
+    mon["Schedule and monitoring (etl schema)<br/>02:00 etl.refresh('scheduled')<br/>06:30 health check: OK / WARN / FAIL<br/>every run logged in etl.run_log<br/>drift vs previous run: etl.v_dq_drift<br/>advisory lock: never two refreshes at once"]
+
+    clin --> fdw --> stg
+    load --> dw --> users
+    mon -. "logs + health" .-> dw
+    mon -. "runs at 02:00" .-> refresh

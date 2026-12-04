@@ -1,0 +1,29 @@
+Readmission definition, step by step (x12)
+
+ step |                                                  definition                                                  | discharges | readmissions | rate_pct 
+------+--------------------------------------------------------------------------------------------------------------+------------+--------------+----------
+    1 | Brief, literally: every closed encounter; any new encounter within 30 days (same patient id)                 |    1654452 |       411360 |    24.86
+    2 | Only inpatient stays are discharges (outpatient and emergency visits are not admissions)                     |     347616 |       109020 |    31.36
+    3 | ... and only a new inpatient admission counts (follow-up clinic visits do not)                               |     347616 |        30816 |     8.86
+    4 | ... using the de-duplicated patient (same person registered twice is one patient)                            |     347616 |        31152 |     8.96
+    5 | ... excluding stays that cannot start an episode (invalid dates, died, transferred out, left against advice) |     306432 |        28320 |     9.24
+    6 | ... dropping discharges in the last 30 days of the data (their 30 days have not happened yet)                |     294324 |        27816 |     9.45
+    7 | ... not counting PLANNED readmissions (recommended definition)                                               |     294324 |        19200 |     6.52
+
+
+Index exclusions (why an inpatient stay does not start a readmission episode)
+   index_exclusion_reason   | count 
+----------------------------+-------
+ disposition_transferred    | 20328
+ disposition_against_advice | 13332
+ incomplete_followup_window | 12108
+ disposition_expired        |  7032
+ not_discharged             |  5400
+ discharge_before_admission |   492
+
+
+Expired then seen again: index stays excluded as "died" but followed by an inpatient admission within 30 days
+ expired_inpatient_discharges | followed_by_admission 
+------------------------------+-----------------------
+                         7032 |                   456
+

@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-04T13:19:07",
+  "database": "reporting_x1",
+  "overall": "WARN",
+  "checks": [
+    {
+      "check": "last_refresh",
+      "status": "OK",
+      "detail": "Refresh 4 succeeded at 2026-12-04 13:19 in 18 s."
+    },
+    {
+      "check": "refresh_age",
+      "status": "OK",
+      "detail": "Last successful refresh 0.0 hours ago."
+    },
+    {
+      "check": "source_data_lag",
+      "status": "WARN",
+      "detail": "Newest encounter in the source is dated 2026-08-31, 95 days ago (limit 3). The refresh works, but the clinical extract feeding it may have stopped updating."
+    },
+    {
+      "check": "data_quality_rules",
+      "status": "OK",
+      "detail": "All data-quality rules within thresholds."
+    },
+    {
+      "check": "data_quality_drift",
+      "status": "OK",
+      "detail": "No data-quality rate moved materially since refresh 2."
+    },
+    {
+      "check": "source_volume",
+      "status": "OK",
+      "detail": "138688 encounters (previous load 138688)."
+    },
+    {
+      "check": "reconciliation",
+      "status": "OK",
+      "detail": "All 10 reconciliation checks passed (every source row loaded or accounted for)."
+    }
+  ]
+}

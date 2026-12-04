@@ -1,0 +1,6 @@
+PASS|scale_volume|x4=553744 x12=1661232 (expected x3)
+PASS|scale_patients|x4=541856 x12=1625568 (expected x3)
+PASS|scale_index|x4=98108 x12=294324 (expected x3)
+PASS|scale_readmits|x4=6400 x12=19200 (expected x3)
+PASS|scale_combos|x4=940504 x12=2821512 (expected x3)
+PASS|scale_revenue|x4=1057450626.88 x12=3172351880.64 (expected x3)

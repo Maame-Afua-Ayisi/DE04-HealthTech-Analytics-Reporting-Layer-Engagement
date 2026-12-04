@@ -1,0 +1,40 @@
+check_code|entity|affected|base|pct|description
+BILL_DUPLICATE_RECORD|billing|1680|546448|0.307|Billing record identical to another for the same encounter except its id: revenue counted twice
+BILL_NEGATIVE_CHARGE|billing|564|546448|0.103|Negative charge amount with a positive payment and no matching original charge (sign entered wrongly)
+BILL_ORPHAN_ENCOUNTER|billing|1244|546448|0.228|Billing record for an encounter that does not exist: revenue cannot be attributed to a specialty
+BILL_PAID_EXCEEDS_CHARGE|billing|1744|546448|0.319|Amount paid larger than the (positive) amount charged
+BILL_STATUS_CONTRADICTS_AMOUNTS|billing|290648|546448|53.189|Payment status contradicts the amounts (e.g. "paid" with nothing paid, "outstanding" with money received)
+DEPT_SPECIALTY_ABSENT_AT_HOSPITAL|departments|3|36|8.333|Hospital x specialty combinations with no department (e.g. no Oncology at one hospital): expected, not an error
+DX_CODE_WITHOUT_DOT|diagnoses|60456|1022448|5.913|ICD-10 code typed without its dot (I639 instead of I63.9): the same condition appears twice
+DX_DATED_AFTER_DISCHARGE|diagnoses|1256|1022448|0.123|Diagnosis dated after the encounter's discharge
+DX_DUPLICATE_IN_ENCOUNTER|diagnoses|8400|1022448|0.822|Same diagnosis (after code normalisation) recorded more than once on one encounter
+DX_MULTIPLE_PRIMARY|encounters|6060|543528|1.115|Encounter with more than one primary diagnosis
+DX_NO_PRIMARY|encounters|0|543528|0.000|Encounter with diagnoses but none marked primary
+ENC_AFTER_PATIENT_EXPIRED|encounters|37836|554752|6.820|Encounter for a patient after an earlier encounter recorded the patient as expired (died)
+ENC_BEFORE_BIRTH|encounters|556|554752|0.100|Encounter admitted before the patient's recorded date of birth
+ENC_DEPARTMENT_MISSING_AFTER_UPGRADE|encounters|0|554752|0.000|Department empty on an encounter after the upgrade
+ENC_DEPARTMENT_MISSING_BEFORE_UPGRADE|encounters|229736|554752|41.412|Department empty because the column did not exist before the system upgrade
+ENC_DEPARTMENT_NOT_PROVIDER_CURRENT|encounters|14596|325016|4.491|Encounter department differs from the provider's current department (evidence of past transfers)
+ENC_DISCHARGE_BEFORE_ADMISSION|encounters|720|554752|0.130|Discharge date earlier than admission date
+ENC_DUPLICATE_RECORD|encounters|1008|554752|0.182|Encounter identical to another in every column except its id (no diagnoses, procedures or bills attached)
+ENC_NO_BILLING|encounters|11224|554752|2.023|Encounter with no billing record
+ENC_NO_DIAGNOSIS|encounters|11224|554752|2.023|Encounter with no diagnosis recorded
+ENC_OPEN_RECENT|encounters|1012|554752|0.182|Not yet closed, admitted in the last 30 days of the extract (expected: still in hospital)
+ENC_OPEN_STALE|encounters|1248|554752|0.225|Never closed (no discharge date) and admitted more than 30 days before the end of the extract
+ENC_ORPHAN_PATIENT|encounters|380|554752|0.068|Encounter points to a patient id that does not exist
+ENC_ORPHAN_PROVIDER|encounters|960|554752|0.173|Encounter points to a provider id that does not exist
+ENC_OUTPATIENT_FOLLOWUP_AFTER_DISCHARGE|encounters|27108|322704|8.400|Outpatient visit within 30 days of an inpatient discharge for the same patient: counts as a "readmission" under the literal definition
+ENC_SPECIALTY_DISAGREES_WITH_PROVIDER|encounters|5588|554752|1.007|Front-end copy of specialty differs from the treating provider's specialty
+PAT_CITY_REGION_MISMATCH|patients|145808|162080|89.961|City is not in the recorded region (e.g. Kumasi recorded in Greater Accra)
+PAT_DOB_AFTER_REGISTRATION|patients|6580|162080|4.060|Date of birth later than the registration date
+PAT_DOB_IMPLAUSIBLE|patients|392|162080|0.242|Date of birth after the newest encounter in the extract or more than 120 years before it
+PAT_DUPLICATE_RECORD|patients|2072|162080|1.278|Same person registered twice: same name (ignoring case/spaces), city, region and registration date; date of birth equal or day/month swapped
+PAT_NAME_FORMAT|patients|1520|162080|0.938|Name with leading/trailing spaces or not in Title Case (e.g. ADJOA)
+PAT_SAME_NAME_DOB_NOT_DUPLICATE|patients|316|162080|0.195|Same name and date of birth but different city, region and registration date: looks like a duplicate, treated as different people
+PAT_SEX_NONSTANDARD|patients|109000|162080|67.251|Sex not coded as F or M (lower case, Female/Male, 1/2, U or empty)
+PAT_SEX_UNKNOWN|patients|27100|162080|16.720|Sex genuinely unknown after mapping (U or empty)
+PX_BY_OTHER_PROVIDER|procedures|832|505508|0.165|Procedure performed by a provider other than the encounter's provider (normal in practice)
+PX_DATED_AFTER_DISCHARGE|procedures|636|505508|0.126|Procedure dated after the encounter's discharge
+PROV_DEPARTMENT_CHANGED|providers|29|318|9.119|Provider recorded in more than one department since the upgrade: department history exists but providers.department_id keeps only the latest
+PROV_INACTIVE_STILL_SEEING_PATIENTS|providers|12|318|3.774|Flagged inactive but has encounters in the last 30 days of the extract
+PROV_SAME_NAME_DIFFERENT_NPI|providers|112|318|35.220|Two provider records share a name but have different NPIs: different people, not duplicates

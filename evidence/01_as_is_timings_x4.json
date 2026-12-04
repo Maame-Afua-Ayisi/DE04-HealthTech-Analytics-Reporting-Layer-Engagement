@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "factor": 4,
+    "encounters_in_source": 554752,
+    "warm_runs": 5,
+    "server": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "settings": {
+      "effective_cache_size": "5242888kB",
+      "max_parallel_workers_per_gather": "2",
+      "shared_buffers": "163848kB",
+      "work_mem": "4096kB"
+    },
+    "limits": {
+      "cpus": "2",
+      "memory": "2g"
+    },
+    "measured_at": "2026-12-04T09:09:21"
+  },
+  "as_is": {
+    "q1_specialty_volume": {
+      "cold_ms": 1275.3,
+      "warm_median_ms": 1076.8,
+      "warm_min_ms": 1054.3,
+      "warm_max_ms": 1108.9,
+      "warm_runs_ms": [
+        1101.0,
+        1076.8,
+        1108.9,
+        1054.3,
+        1057.3
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 1197.5,
+      "data_touched_mb": 47.7,
+      "temp_written_mb": 23.4
+    },
+    "q2_dx_px_combinations": {
+      "cold_ms": 2395.7,
+      "warm_median_ms": 2346.2,
+      "warm_min_ms": 2226.0,
+      "warm_max_ms": 2380.3,
+      "warm_runs_ms": [
+        2359.2,
+        2346.2,
+        2226.0,
+        2295.0,
+        2380.3
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 2601.7,
+      "data_touched_mb": 135.7,
+      "temp_written_mb": 198.7
+    },
+    "q3_readmissions": {
+      "cold_ms": 1143.8,
+      "warm_median_ms": 965.9,
+      "warm_min_ms": 931.0,
+      "warm_max_ms": 1060.2,
+      "warm_runs_ms": [
+        1023.1,
+        950.2,
+        931.0,
+        1060.2,
+        965.9
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 1265.0,
+      "data_touched_mb": 95.3,
+      "temp_written_mb": 45.7
+    },
+    "q4_revenue": {
+      "cold_ms": 404.4,
+      "warm_median_ms": 396.1,
+      "warm_min_ms": 337.8,
+      "warm_max_ms": 475.1,
+      "warm_runs_ms": [
+        437.9,
+        396.1,
+        337.8,
+        392.6,
+        475.1
+      ],
+      "os_cache_dropped": true,
+      "execution_ms": 469.8,
+      "data_touched_mb": 88.2,
+      "temp_written_mb": 34.1
+    }
+  }
+}

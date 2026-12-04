@@ -1,0 +1,34 @@
+department_id,department_name,hospital_id,hospital_name
+201,Cardiology,1,Ridge Memorial Hospital
+202,Orthopaedics,1,Ridge Memorial Hospital
+203,Paediatrics,1,Ridge Memorial Hospital
+204,General Medicine,1,Ridge Memorial Hospital
+205,Obstetrics and Gynaecology,1,Ridge Memorial Hospital
+206,General Surgery,1,Ridge Memorial Hospital
+207,Emergency Medicine,1,Ridge Memorial Hospital
+208,Oncology,1,Ridge Memorial Hospital
+209,Nephrology,1,Ridge Memorial Hospital
+210,Pulmonology,1,Ridge Memorial Hospital
+211,Neurology,1,Ridge Memorial Hospital
+212,Psychiatry,1,Ridge Memorial Hospital
+213,Cardiology,2,Korle Teaching Hospital
+214,Orthopaedics,2,Korle Teaching Hospital
+215,Paediatrics,2,Korle Teaching Hospital
+216,General Medicine,2,Korle Teaching Hospital
+217,Obstetrics and Gynaecology,2,Korle Teaching Hospital
+218,General Surgery,2,Korle Teaching Hospital
+219,Emergency Medicine,2,Korle Teaching Hospital
+220,Oncology,2,Korle Teaching Hospital
+221,Nephrology,2,Korle Teaching Hospital
+222,Pulmonology,2,Korle Teaching Hospital
+223,Neurology,2,Korle Teaching Hospital
+224,Psychiatry,2,Korle Teaching Hospital
+225,Cardiology,3,Tema General Hospital
+226,Orthopaedics,3,Tema General Hospital
+227,Paediatrics,3,Tema General Hospital
+228,General Medicine,3,Tema General Hospital
+229,Obstetrics and Gynaecology,3,Tema General Hospital
+230,General Surgery,3,Tema General Hospital
+231,Emergency Medicine,3,Tema General Hospital
+232,Nephrology,3,Tema General Hospital
+233,Pulmonology,3,Tema General Hospital

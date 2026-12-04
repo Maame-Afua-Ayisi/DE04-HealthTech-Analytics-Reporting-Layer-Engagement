@@ -1,0 +1,69 @@
+Health monitor demonstration (2026-12-04 09:48). Faults are planted in clinical_healthdemo, a copy of clinical_x1; the clinical databases themselves are not modified.
+
+=== baseline: Clean copy of the source, two normal refreshes
+    refresh: OK - succeeded
+    served numbers before: 
+    served numbers after:  138436 encounters / 264362656.72 gross charges
+    health overall: WARN   expected last_refresh=OK, data_quality_rules=OK, data_quality_drift=OK: PASS
+      [OK  ] last_refresh         Refresh 2 succeeded at 2026-12-04 09:48 in 17 s.
+      [OK  ] refresh_age          Last successful refresh 0.0 hours ago.
+      [WARN] source_data_lag      Newest encounter in the source is dated 2026-08-31, 95 days ago (limit 3). The refresh works, but the clinical extract feeding it may have stopped updating.
+      [OK  ] data_quality_rules   All data-quality rules within thresholds.
+      [OK  ] data_quality_drift   No data-quality rate moved materially since refresh 1.
+      [OK  ] source_volume        138688 encounters (previous load 138688).
+      [OK  ] reconciliation       All 10 reconciliation checks passed (every source row loaded or accounted for).
+
+=== orphan_providers: Front end starts writing an unknown provider id on 2% of encounters (silent: the load still succeeds)
+    planted fault: UPDATE clinical.encounters SET provider_id = 99999 WHERE encounter_id % 50 = 7
+    refresh: OK - succeeded
+    served numbers before: 138436 encounters / 264362656.72 gross charges
+    served numbers after:  138447 encounters / 264362656.72 gross charges
+    health overall: WARN   expected last_refresh=OK, data_quality_rules=WARN, data_quality_drift=WARN: PASS
+      [OK  ] last_refresh         Refresh 3 succeeded at 2026-12-04 09:49 in 18 s.
+      [OK  ] refresh_age          Last successful refresh 0.0 hours ago.
+      [WARN] source_data_lag      Newest encounter in the source is dated 2026-08-31, 95 days ago (limit 3). The refresh works, but the clinical extract feeding it may have stopped updating.
+      [WARN] data_quality_rules   1 rule(s) above their warning threshold: ENC_ORPHAN_PROVIDER 2.17%.
+      [WARN] data_quality_drift   Changed since refresh 2: ENC_ORPHAN_PROVIDER 0.17% -> 2.17%, PX_BY_OTHER_PROVIDER 0.16% -> 2.17%.
+      [OK  ] source_volume        138688 encounters (previous load 138688).
+      [OK  ] reconciliation       All 10 reconciliation checks passed (every source row loaded or accounted for).
+
+=== duplicate_encounters: Interface replays 6% of encounters as new records (above the 5% blocking threshold)
+    planted fault: INSERT INTO clinical.encounters SELECT encounter_id + 50000000, patient_id, provider_id, department_id, visit_type, admission_date, discharge_date, admission_source, discharge_disposition, specialty_id FROM clinical.encounters WHERE encounter_id % 50 IN (1, 2, 3)
+    refresh: FAILED - ERROR:  refresh run 4 failed in step validate: data-quality rules blocked the load: ENC_DUPLICATE_RECORD 5.83% > 5%
+    served numbers before: 138447 encounters / 264362656.72 gross charges
+    served numbers after:  138447 encounters / 264362656.72 gross charges   (unchanged: failed refresh rolled back)
+    health overall: FAIL   expected last_refresh=FAIL: PASS
+      [FAIL] last_refresh         Refresh 4 at 2026-12-04 09:49 failed in step "validate": data-quality rules blocked the load: ENC_DUPLICATE_RECORD 5.83% > 5%. Reports still show the data from refresh 3 (2026-12-04 09:49).
+      [OK  ] refresh_age          Last successful refresh 0.0 hours ago.
+      [WARN] source_data_lag      Newest encounter in the source is dated 2026-08-31, 95 days ago (limit 3). The refresh works, but the clinical extract feeding it may have stopped updating.
+      [WARN] data_quality_rules   1 rule(s) above their warning threshold: ENC_ORPHAN_PROVIDER 2.17%.
+      [WARN] data_quality_drift   Changed since refresh 2: ENC_ORPHAN_PROVIDER 0.17% -> 2.17%, PX_BY_OTHER_PROVIDER 0.16% -> 2.17%.
+      [OK  ] source_volume        138688 encounters (previous load 138688).
+      [OK  ] reconciliation       All 10 reconciliation checks passed (every source row loaded or accounted for).
+
+=== source_truncated: Source copy half-restored: 35% of encounters missing (volume guard)
+    planted fault: DELETE FROM clinical.encounters WHERE encounter_id % 20 < 7
+    refresh: FAILED - ERROR:  refresh run 5 failed in step validate: data-quality rules blocked the load: BILL_ORPHAN_ENCOUNTER 35.15% > 5%; encounters dropped from 138688 to 90148 (
+    served numbers before: 138447 encounters / 264362656.72 gross charges
+    served numbers after:  138447 encounters / 264362656.72 gross charges   (unchanged: failed refresh rolled back)
+    health overall: FAIL   expected last_refresh=FAIL: PASS
+      [FAIL] last_refresh         Refresh 5 at 2026-12-04 09:49 failed in step "validate": data-quality rules blocked the load: BILL_ORPHAN_ENCOUNTER 35.15% > 5%; encounters dropped from 138688 to 90148 (below 0.80 of last run). Reports still show the data from refresh 3 (2026-12-04 09:49).
+      [OK  ] refresh_age          Last successful refresh 0.0 hours ago.
+      [WARN] source_data_lag      Newest encounter in the source is dated 2026-08-31, 95 days ago (limit 3). The refresh works, but the clinical extract feeding it may have stopped updating.
+      [WARN] data_quality_rules   1 rule(s) above their warning threshold: ENC_ORPHAN_PROVIDER 2.17%.
+      [WARN] data_quality_drift   Changed since refresh 2: ENC_ORPHAN_PROVIDER 0.17% -> 2.17%, PX_BY_OTHER_PROVIDER 0.16% -> 2.17%.
+      [OK  ] source_volume        138688 encounters (previous load 138688).
+      [OK  ] reconciliation       All 10 reconciliation checks passed (every source row loaded or accounted for).
+
+=== restored: Source repaired (fresh copy), next refresh
+    refresh: OK - succeeded
+    served numbers before: 138447 encounters / 264362656.72 gross charges
+    served numbers after:  138436 encounters / 264362656.72 gross charges
+    health overall: WARN   expected last_refresh=OK, reconciliation=OK: PASS
+      [OK  ] last_refresh         Refresh 6 succeeded at 2026-12-04 09:49 in 19 s.
+      [OK  ] refresh_age          Last successful refresh 0.0 hours ago.
+      [WARN] source_data_lag      Newest encounter in the source is dated 2026-08-31, 95 days ago (limit 3). The refresh works, but the clinical extract feeding it may have stopped updating.
+      [OK  ] data_quality_rules   All data-quality rules within thresholds.
+      [WARN] data_quality_drift   Changed since refresh 3: ENC_ORPHAN_PROVIDER 2.17% -> 0.17%, PX_BY_OTHER_PROVIDER 2.17% -> 0.16%.
+      [OK  ] source_volume        138688 encounters (previous load 138688).
+      [OK  ] reconciliation       All 10 reconciliation checks passed (every source row loaded or accounted for).

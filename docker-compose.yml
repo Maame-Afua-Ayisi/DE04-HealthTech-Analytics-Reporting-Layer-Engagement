@@ -1,25 +1,32 @@
-# PostgreSQL 16 on deliberately modest hardware, default settings.
-# Password comes from .env (copy .env.example to .env first).
+# HealthTech Analytics - PostgreSQL 16 on modest hardware with default settings.
+# All values come from .env (see .env.example). Start with:  python scripts/healthtech.py up
+name: ${COMPOSE_PROJECT_NAME:-healthtech}
+
 services:
   db:
-    image: postgres:16
-    container_name: healthtech_pg
+    image: ${POSTGRES_IMAGE:-postgres:16}
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-healthtech}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: ${POSTGRES_DB:-healthtech}
+      POSTGRES_DB: postgres
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
-    cpus: 1.0            # one CPU
-    mem_limit: 1g        # 1 GB memory
+      - "${PG_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      # Project folder, read-only: SQL scripts and generated CSVs are read from here.
+      - ./:/workspace:ro
+    # "Modest hardware": cap the server; PostgreSQL configuration is left at defaults.
+    cpus: ${DB_CPUS:-2}
+    mem_limit: ${DB_MEMORY:-2g}
+    # Docker's 64 MB /dev/shm is too small for parallel hash joins; this is a
+    # container setting, not a PostgreSQL setting.
+    shm_size: ${DB_SHM_SIZE:-256m}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-healthtech} -d ${POSTGRES_DB:-healthtech}"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d postgres"]
+      interval: 3s
       timeout: 3s
-      retries: 10
-    # No postgresql.conf tuning on purpose: default settings.
+      retries: 40
+    restart: unless-stopped
 
 volumes:
   pgdata:
